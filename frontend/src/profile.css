@@ -1,0 +1,129 @@
+/* Profile.css - Level Up */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap');
+
+.profile-container {
+    min-height: 100vh;
+    background-color: #f8fafc;
+    /* Soft ambient mesh gradient for the background */
+    background-image: 
+        radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+        radial-gradient(at 90% 90%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Glassmorphism main card */
+.profile-box {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    width: 100%;
+    max-width: 540px;
+    padding: 40px;
+    border-radius: 32px;
+    box-shadow: 
+        0 10px 40px -10px rgba(0,0,0,0.08),
+        inset 0 0 0 1px rgba(255,255,255,0.6);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Gradient Username */
+.profile-box h1 {
+    margin: 0 0 32px 0;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4f46e5 0%, #c026d3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+/* Bento Box styling for individual sections */
+.profile-box p, 
+.profile-box > div:last-child {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #334155;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Subtle lift on hover for the sections */
+.profile-box p:hover, 
+.profile-box > div:last-child:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+}
+
+/* Section Micro-Labels (Bio, Location, Skills) */
+.profile-box strong {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+}
+
+/* Interactive Skills Pills */
+.profile-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profile-box li {
+    background: #f8fafc;
+    color: #475569;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+}
+
+/* Colorful hover state for skills */
+.profile-box li:hover {
+    background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+    color: white;
+    border-color: transparent;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(79, 70, 229, 0.25);
+}
+
+/* Profile Picture Polish (For when you upload one) */
+.profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 24px auto;
+    display: block;
+    border: 4px solid white;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+/* Loading & Error clean up */
+h2 {
+    text-align: center;
+    margin-top: 20vh;
+    color: #64748b;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
