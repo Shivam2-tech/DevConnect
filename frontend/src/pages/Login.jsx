@@ -20,6 +20,7 @@ function Login() {
             localStorage.setItem("token", token);
             navigate("/");
         } catch (error) {
+            alert("Register FIrst");
             console.log(error.response?.data || error.message);
         }
     }

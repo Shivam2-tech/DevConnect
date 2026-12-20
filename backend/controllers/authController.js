@@ -17,6 +17,7 @@ async function registerUser(req, res) {
             }]
         });
         if (existingUser) {
+            alert("Username or Email already exists");
             return res.status(400).json({
                 msg: "Username or Email already exists"
             });
@@ -29,7 +30,7 @@ async function registerUser(req, res) {
             email,
             password: hashedPass
         });
-
+        alert("User Created Successfully");
         res.status(200).json({
             msg: "User Created Successfully"
         })
@@ -52,6 +53,7 @@ async function login(req, res) {
     });
 
     if (!user) {
+        alert("No user Found, Register First");
         return res.status(400).json({
             msg: "No user found , Register First"
         });
