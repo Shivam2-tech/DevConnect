@@ -6,6 +6,7 @@ import Profile from "./pages/Profile";
 import Connection from "./pages/Connection";
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
+import PublicProfile from "./pages/PublicProfile";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="/auth/login" element={<Login />} />
         <Route path="/auth/register" element={<Register />} />
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/profile/:userId" element={<ProtectedRoute><PublicProfile /></ProtectedRoute>} />
         <Route path="/connection/requests" element={<ProtectedRoute><Connection /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>

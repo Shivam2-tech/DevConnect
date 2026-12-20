@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import {Link} from "react-router-dom";
 import api from "../services/api";
 import CreatePost from "../components/CreatePost";
 import CommentForm from "../components/CommentForm";
@@ -115,7 +116,9 @@ function Feed() {
                     return (
                         <div className="post-card" key={post._id}>
                             <div className="post-author">
-                                {post.author.username}
+                                <Link to={`/profile/${post.author._id}`}>
+                                    {post.author.username}
+                                </Link>
                             </div>
 
                             <div className="post-content">
@@ -161,9 +164,9 @@ function Feed() {
                                                 className="comment"
                                                 key={comment._id}
                                             >
-                                                <strong>
+                                                <Link to={`/profile/${comment.author._id}`}>
                                                     {comment.author.username}
-                                                </strong>
+                                                </Link>
                                                 <p>{comment.content}</p>
                                             </div>
                                         ))
