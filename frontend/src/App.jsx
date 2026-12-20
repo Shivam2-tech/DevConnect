@@ -4,16 +4,19 @@ import Register from "./pages/Register";
 import Feed from "./pages/Feed";
 import Profile from "./pages/Profile";
 import Connection from "./pages/Connection";
+import ProtectedRoute from './components/ProtectedRoute';
+import Navbar from './components/Navbar';
 
 function App() {
   return (
     <BrowserRouter>
+    <Navbar />
       <Routes>
-        <Route path="/" element={<Feed />} />
+        <Route path="/" element={<ProtectedRoute><Feed /></ProtectedRoute>} />
         <Route path="/auth/login" element={<Login />} />
         <Route path="/auth/register" element={<Register />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/connection/requests" element={<Connection />} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/connection/requests" element={<ProtectedRoute><Connection /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   );
