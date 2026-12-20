@@ -3,7 +3,7 @@ import {Link} from "react-router-dom";
 import api from "../services/api";
 import CreatePost from "../components/CreatePost";
 import CommentForm from "../components/CommentForm";
-
+import SearchUser from "../components/SearchUser";
 function Feed() {
     const [posts, setPosts] = useState([]);
     const [comments, setComments] = useState({});
@@ -177,6 +177,7 @@ function Feed() {
                     );
                 })}
             </div>
+            <SearchUser />
         </div>
     );
 }

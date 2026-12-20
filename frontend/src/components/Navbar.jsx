@@ -1,4 +1,5 @@
 import {Link,useNavigate} from "react-router-dom";
+import SearchUser from './SearchUser';
 
 function Navbar(){
 
@@ -17,6 +18,7 @@ function Navbar(){
          <Link to="/">Feed</Link>
          <Link to='/profile'>PROFILE</Link>
          <Link to='/connection/requests'>Connections</Link>
+         <SearchUser />
          <button onClick={handleLogout}>LOGOUT</button>
          </nav>
         </>
