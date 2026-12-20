@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import {Link} from "react-router-dom";
+import { Link } from "react-router-dom";
 import api from "../services/api";
 import CreatePost from "../components/CreatePost";
 import CommentForm from "../components/CommentForm";
-import SearchUser from "../components/SearchUser";
+
 function Feed() {
     const [posts, setPosts] = useState([]);
     const [comments, setComments] = useState({});
@@ -13,6 +13,8 @@ function Feed() {
     const [showPostModal, setShowPostModal] = useState(false);
     const [commentPostId, setCommentPostId] = useState(null);
     const [currentUser, setCurrentUser] = useState(null);
+    const [editingPostId, setEditingPostId] = useState(null);
+    const [editContent, setEditContent] = useState("");
 
     async function fetchPosts() {
         try {
@@ -61,6 +63,35 @@ function Feed() {
         });
     }
 
+    async function handleDelete(postId) {
+        try {
+            await api.delete(`/posts/${postId}`);
+            setPosts(posts.filter((x) => x._id !== postId));
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    function startEditing(post) {
+        setEditingPostId(post._id);
+        setEditContent(post.content);
+    }
+
+    async function handleUpdate(postId) {
+        if (!editContent.trim()) return;
+        try {
+            await api.put(`/posts/${postId}`, { content: editContent });
+            setPosts(
+                posts.map((p) =>
+                    p._id === postId ? { ...p, content: editContent } : p
+                )
+            );
+            setEditingPostId(null);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
     useEffect(() => {
         async function loadFeed() {
             try {
@@ -72,7 +103,7 @@ function Feed() {
                 setError(err.message);
                 setLoading(false);
             }
-        }  
+        }
         loadFeed();
     }, []);
 
@@ -121,9 +152,30 @@ function Feed() {
                                 </Link>
                             </div>
 
-                            <div className="post-content">
-                                {post.content}
-                            </div>
+                            {editingPostId === post._id ? (
+                                <div>
+                                    <textarea
+                                        value={editContent}
+                                        onChange={(e) =>
+                                            setEditContent(e.target.value)
+                                        }
+                                    />
+                                    <button
+                                        onClick={() => handleUpdate(post._id)}
+                                    >
+                                        Save
+                                    </button>
+                                    <button
+                                        onClick={() => setEditingPostId(null)}
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                            ) : (
+                                <div className="post-content">
+                                    {post.content}
+                                </div>
+                            )}
 
                             <button
                                 className="like-button"
@@ -154,6 +206,20 @@ function Feed() {
                                     : "View comments"}
                             </button>
 
+                            {String(post.author._id) ===
+                                String(currentUser?._id) && (
+                                <>
+                                    <button onClick={() => startEditing(post)}>
+                                        EDIT
+                                    </button>
+                                    <button
+                                        onClick={() => handleDelete(post._id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </>
+                            )}
+
                             {visibleComments.has(post._id) && (
                                 <div className="comments">
                                     {comments[post._id]?.length === 0 ? (
@@ -164,7 +230,9 @@ function Feed() {
                                                 className="comment"
                                                 key={comment._id}
                                             >
-                                                <Link to={`/profile/${comment.author._id}`}>
+                                                <Link
+                                                    to={`/profile/${comment.author._id}`}
+                                                >
                                                     {comment.author.username}
                                                 </Link>
                                                 <p>{comment.content}</p>
@@ -177,7 +245,6 @@ function Feed() {
                     );
                 })}
             </div>
-            <SearchUser />
         </div>
     );
 }

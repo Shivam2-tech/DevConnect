@@ -17,6 +17,26 @@ function Connection() {
         fetchRequests();
     }, []);
 
+    async function handleAccept(connectionId){
+        try{
+            const res=await api.put(`/connection/${connectionId}/accept`);
+            setRequests(requests.filter(x=>x._id!=connectionId));
+            console.log(res.data);
+        }catch(error){
+            console.log(error);
+        }
+    }
+
+    async function handleReject(connectionId){
+        try{
+            const res=await api.delete(`/connection/${connectionId}/reject`);
+            setRequests(requests.filter(x=>x._id!=connectionId));
+            console.log(res.data);
+        }catch(error){
+            console.log(error);
+        }
+    }
+
     return (
         <>
             <h1>Hello</h1>
@@ -26,6 +46,8 @@ function Connection() {
                         <h1>{x.sender.username}</h1>
                         <img src={x.sender.profilePicture}></img>
                         <p>{x.sender.bio}</p>
+                        <button onClick={()=>handleAccept(x._id)}>Accept</button>
+                        <button onClick={()=>handleReject(x._id)}>Reject</button>
                     </div>
                 ))
             }
