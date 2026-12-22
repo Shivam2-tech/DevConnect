@@ -72,6 +72,18 @@ function Feed() {
         }
     }
 
+    async function handleCommentDelete(commentId, postId) {
+        try {
+            await api.delete(`/post/${postId}/comment/${commentId}`);
+            setComments((previous) => ({
+                ...previous,
+                [postId]: previous[postId].filter((c) => c._id !== commentId)
+            }));
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
     function startEditing(post) {
         setEditingPostId(post._id);
         setEditContent(post.content);
@@ -236,6 +248,10 @@ function Feed() {
                                                     {comment.author.username}
                                                 </Link>
                                                 <p>{comment.content}</p>
+                                               {
+                                                String(comment.author._id)===String(currentUser._id) &&
+                                                (<button onClick={()=>handleCommentDelete(comment._id,post._id)}>DELETE</button>)
+                                               } 
                                             </div>
                                         ))
                                     )}

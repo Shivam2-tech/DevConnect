@@ -16,7 +16,7 @@ function Navbar(){
         <>
          <nav style={{ display: "flex", gap: "16px", padding: "12px 20px" }}>
          <Link to="/">Feed</Link>
-         <Link to='/profile'>PROFILE</Link>
+         <Link to='/profile'>PROIFLE</Link>
          <Link to='/connection/requests'>Connections</Link>
          <SearchUser />
          <button onClick={handleLogout}>LOGOUT</button>
